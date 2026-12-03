@@ -1,0 +1,12 @@
+.DS_Store
+/.fleet
+/.idea
+/.vscode
+.env
+
+.AppleDouble
+.LSOverride
+src/*
+ssl/private/*
+ssl/certs/*
+

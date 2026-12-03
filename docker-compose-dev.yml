@@ -1,0 +1,53 @@
+
+services:
+    portainer:
+      container_name: portainer
+      image: portainer/portainer
+      restart: always
+      ports: 
+        - "9090:9000/tcp"
+      environment:
+        - TZ="${TIME_ZONE}"
+      volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+        - /opt/portainer:/data
+
+    pgadmin:
+        image: dpage/pgadmin4
+        container_name: pgadmin
+        environment:
+          PGADMIN_DEFAULT_EMAIL: homestead@mail.com
+          PGADMIN_DEFAULT_PASSWORD: secret
+        volumes:
+          - pgadmin:/var/lib/pgadmin
+        ports:
+          - "${FORWARD_PGADMIN_PORT:-8090}:80"
+        depends_on:
+          postgresql:
+            condition: service_healthy
+        networks:
+          - laravel
+        restart: unless-stopped
+
+    adminer:
+      container_name: adminer
+      image: adminer
+      ports:
+        - "${FORWARD_ADMINER_PORT:-8080}:8080"
+      environment:
+        ADMINER_DEFAULT_DB_DRIVER: pgsql
+        ADMINER_DEFAULT_SERVER: postgresql
+        ADMINER_DEFAULT_DB_NAME: ${DB_DATABASE}
+      depends_on:
+        - postgresql
+      networks:
+        - laravel
+      restart: unless-stopped
+
+volumes:
+  pgadmin:
+    driver: local
+
+networks:
+    laravel:
+        driver: bridge
