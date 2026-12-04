@@ -1,4 +1,4 @@
-FROM php:8.4-fpm-alpine
+FROM php:latest-alpine
 
 ARG UID
 ARG GID
