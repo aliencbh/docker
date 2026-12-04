@@ -31,23 +31,23 @@ openssl version
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout ./ssl/private/localhost.key -out ./ssl/certs/localhost.crt -config ./ssl/localhost.conf
 ```
 
-Have old project:
+a)Have old project:
 
 Clone your project or copy all of the files directly into this src directory.
 
-Install new Laravel project:
+b)Install new Laravel project:
 
 ```
 docker compose run --rm  --user $(1000 -u):$(1000 -g) composer create-project template
 ```
 
-Development env:
+a)Development env:
 
 ```
 docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file src/.env up -d --build
 ```
 
-Production env:
+b)Production env:
 
 ```
 docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml --env-file src/.env up -d --build
@@ -60,14 +60,6 @@ docker compose --env-file src/.env run --remove-orphans --rm composer install
 ```
 docker compose --env-file src/.env run --remove-orphans --rm npm install
 ```
-
-Start the dev server:
-
-```
-docker compose --env-file src/.env run --remove-orphans --rm npm run dev
-```
-
-Production env:
 
 ```
 docker compose --env-file src/.env run --remove-orphans --rm npm run build
