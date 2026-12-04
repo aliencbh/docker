@@ -61,14 +61,6 @@ docker compose --env-file src/.env run --remove-orphans --rm composer install
 docker compose --env-file src/.env run --remove-orphans --rm npm install
 ```
 
-Start the dev server:
-
-```
-docker compose --env-file src/.env run --remove-orphans --rm npm run dev
-```
-
-Production env:
-
 ```
 docker compose --env-file src/.env run --remove-orphans --rm npm run build
 ```

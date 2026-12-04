@@ -10,3 +10,4 @@ src/*
 ssl/private/*
 ssl/certs/*
 developer
+*.bat
