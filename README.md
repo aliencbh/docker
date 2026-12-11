@@ -42,31 +42,31 @@ laravel new template
 ```
 Open cmd in docker folder
 ```
-docker compose --env-file src/.env run --remove-orphans --rm composer install
+docker compose --env-file src/.env.recipe run --remove-orphans --rm composer install
 ```
 
 ```
-docker compose --env-file src/.env run --remove-orphans --rm npm install
+docker compose --env-file src/.env.recipe run --remove-orphans --rm npm install
 ```
 
 ```
-docker compose --env-file src/.env run --remove-orphans --rm npm run build
+docker compose --env-file src/.env.recipe run --remove-orphans --rm npm run build
 ```
 
 a)Development env:
 
 ```
-docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file src/.env up -d --build
+docker compose --env-file src/.env.recipe down --remove-orphans;docker compose --env-file src/.env.recipe down -v;docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file src/.env.recipe up -d --build
 ```
 
 b)Production env:
 
 ```
-docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml --env-file src/.env up -d --build
+docker compose --env-file src/.env.recipe down --remove-orphans;docker compose --env-file src/.env.recipe down -v;docker compose -f docker-compose.yml --env-file src/.env.recipe up -d --build
 ```
 
 ```
-docker compose --env-file src/.env run --remove-orphans --rm artisan migrate
+docker compose --env-file src/.env.recipe run --remove-orphans --rm artisan migrate
 ```
 
 https://localhost/
