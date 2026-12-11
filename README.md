@@ -38,7 +38,7 @@ Clone your project or copy all of the files directly into this src directory.
 b)Install new Laravel project:
 
 ```
-docker compose run --rm  --user $(1000 -u):$(1000 -g) composer create-project template
+laravel new template
 ```
 
 ```
