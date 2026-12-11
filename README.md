@@ -41,18 +41,6 @@ b)Install new Laravel project:
 docker compose run --rm  --user $(1000 -u):$(1000 -g) composer create-project template
 ```
 
-a)Development env:
-
-```
-docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file src/.env up -d --build
-```
-
-b)Production env:
-
-```
-docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml --env-file src/.env up -d --build
-```
-
 ```
 docker compose --env-file src/.env run --remove-orphans --rm composer install
 ```
@@ -63,6 +51,18 @@ docker compose --env-file src/.env run --remove-orphans --rm npm install
 
 ```
 docker compose --env-file src/.env run --remove-orphans --rm npm run build
+```
+
+a)Development env:
+
+```
+docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file .env up -d --build
+```
+
+b)Production env:
+
+```
+docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml --env-file .env up -d --build
 ```
 
 ```
