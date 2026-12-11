@@ -56,13 +56,13 @@ docker compose --env-file src/.env run --remove-orphans --rm npm run build
 a)Development env:
 
 ```
-docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file .env up -d --build
+docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file src/.env up -d --build
 ```
 
 b)Production env:
 
 ```
-docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml --env-file .env up -d --build
+docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml --env-file src/.env up -d --build
 ```
 
 ```
