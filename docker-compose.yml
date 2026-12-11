@@ -56,6 +56,9 @@ services:
         volumes:
             - ./src:/var/www/html:delegated
             - ./dockerfiles/php/custom.ini:/usr/local/etc/php/conf.d/custom.ini
+        environment:
+            - SITE_IDENTIFIER=${SITE_IDENTIFIER:-common}
+        command: sh -c "ln -sf .env.${SITE_IDENTIFIER} .env && exec docker-php-entrypoint php-fpm"
         networks:
             - laravel
         restart: unless-stopped

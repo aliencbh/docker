@@ -60,3 +60,5 @@ RUN apk add --no-cache git \
 USER laravel
 
 CMD ["php-fpm", "-y", "/usr/local/etc/php-fpm.conf", "-R"]
+
+RUN git config --global --add safe.directory /var/www/html
