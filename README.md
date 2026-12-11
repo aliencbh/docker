@@ -40,7 +40,7 @@ b)Install new Laravel project:
 ```
 laravel new template
 ```
-
+Open cmd in docker folder
 ```
 docker compose --env-file src/.env run --remove-orphans --rm composer install
 ```
