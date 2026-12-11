@@ -1,4 +1,4 @@
-FROM php:latest-alpine
+FROM php:fpm-alpine
 
 ARG UID
 ARG GID
@@ -42,7 +42,7 @@ RUN apk add --no-cache \
     postgresql-client \
     linux-headers
 
-RUN docker-php-ext-install pgsql pdo pdo_pgsql mbstring exif zip soap bcmath curl zip opcache sockets posix
+RUN docker-php-ext-install pgsql pdo pdo_pgsql mbstring exif zip soap bcmath curl sockets posix
 
 RUN docker-php-ext-configure pcntl --enable-pcntl \
     && docker-php-ext-install pcntl
@@ -50,8 +50,10 @@ RUN docker-php-ext-configure pcntl --enable-pcntl \
 RUN docker-php-ext-configure gd --enable-gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j$(nproc) gd
 
-RUN mkdir -p /usr/src/php/ext/redis \
-    && curl -L https://github.com/phpredis/phpredis/archive/6.1.0.tar.gz | tar xvz -C /usr/src/php/ext/redis --strip 1 \
+RUN apk add --no-cache git \
+    && mkdir -p /usr/src/php/ext/redis \
+    && HOST="https://github.com" \
+    && git clone --depth 1 --recursive -b develop "${HOST}/phpredis/phpredis.git" /usr/src/php/ext/redis \
     && echo 'redis' >> /usr/src/php-available-exts \
     && docker-php-ext-install redis
 
