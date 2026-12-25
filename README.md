@@ -66,9 +66,16 @@ docker compose --env-file src/.env.recipe down --remove-orphans;docker compose -
 ```
 
 c)Local env:
+Start:
 
 ```
-$env:HEJI_SITE_PROFILE='shop.dev'; php artisan serve --host=127.0.0.1 --port=8000;
+$env:HEJI_SITE_PROFILE='shop.dev'; Start-Process -FilePath "php" -ArgumentList "artisan", "serve", "--host=127.0.0.1", "--port=8000" -WindowStyle Hidden
+```
+
+Stop:
+
+```
+Stop-Process -Name "php" -Force
 ```
 
 ```
