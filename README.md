@@ -84,9 +84,13 @@ docker compose --env-file src/.env.recipe run --remove-orphans --rm artisan migr
 ```
 
 https://shop.laravel.frontend/
+
 https://shop.laravel.backend/
+
 https://stock.laravel.frontend/
+
 https://stock.laravel.backend/
+
 https://shop.laravel.backend/
   
 The following are built for our web server, with their exposed ports detailed:
