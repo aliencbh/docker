@@ -65,6 +65,12 @@ b)Production env:
 docker compose --env-file src/.env.recipe down --remove-orphans;docker compose --env-file src/.env.recipe down -v;docker compose -f docker-compose.yml --env-file src/.env.recipe up -d --build
 ```
 
+c)local
+
+```
+$env:HEJI_SITE_PROFILE='recipe.dev'; php artisan serve;
+```
+
 ```
 docker compose --env-file src/.env.recipe run --remove-orphans --rm artisan migrate
 ```
