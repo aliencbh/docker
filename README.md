@@ -65,10 +65,10 @@ b)Production env:
 docker compose --env-file src/.env.recipe down --remove-orphans;docker compose --env-file src/.env.recipe down -v;docker compose -f docker-compose.yml --env-file src/.env.recipe up -d --build
 ```
 
-c)local
+c)Local env:
 
 ```
-$env:HEJI_SITE_PROFILE='recipe.dev'; php artisan serve;
+$env:HEJI_SITE_PROFILE='shop.dev'; php artisan serve --host=127.0.0.1 --port=8000;
 ```
 
 ```
