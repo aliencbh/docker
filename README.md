@@ -65,11 +65,33 @@ b)Production env:
 docker compose --env-file src/.env.recipe down --remove-orphans;docker compose --env-file src/.env.recipe down -v;docker compose -f docker-compose.yml --env-file src/.env.recipe up -d --build
 ```
 
+c)Local env:
+
+Start:
+
+```
+$env:HEJI_SITE_PROFILE='shop.dev'; Start-Process -FilePath "php" -ArgumentList "artisan", "serve", "--host=127.0.0.1", "--port=8000" -WindowStyle Hidden
+```
+
+Stop:
+
+```
+Stop-Process -Name "php" -Force
+```
+
 ```
 docker compose --env-file src/.env.recipe run --remove-orphans --rm artisan migrate
 ```
 
-https://localhost/
+https://shop.laravel.frontend/
+
+https://shop.laravel.backend/
+
+https://stock.laravel.frontend/
+
+https://stock.laravel.backend/
+
+https://shop.laravel.backend/
   
 The following are built for our web server, with their exposed ports detailed:
 
