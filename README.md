@@ -92,7 +92,12 @@ https://stock.laravel.frontend/
 https://stock.laravel.backend/
 
 https://shop.laravel.backend/
-  
+
+完整质量检查
+```
+composer quality:check
+```
+
 The following are built for our web server, with their exposed ports detailed:
 
 -   **portainer** - `:9090`
